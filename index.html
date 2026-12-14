@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diamond Store</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101323;color:white;font-family:Arial}
+header{background:#1b2140;padding:20px;text-align:center}
+header h1{color:#40d9ff;margin:0}
+.hero{text-align:center;padding:35px 15px}
+.hero h2{color:#ffd34e}
+.container{max-width:900px;margin:auto;padding:15px}
+.packages{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:#202947;padding:20px;border-radius:14px;text-align:center;border:1px solid #39456a}
+.card h3{color:#40d9ff}
+button{background:#ffd34e;color:#111;border:0;padding:12px 20px;border-radius:8px;font-weight:bold;cursor:pointer}
+input{width:100%;padding:13px;margin:8px 0;border-radius:8px;border:0}
+form{background:#202947;padding:20px;border-radius:14px;margin-top:25px}
+@media(max-width:450px){.packages{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>💎 DIAMOND STORE</h1></header>
+<section class="hero">
+<h2>Free Fire Diamonds</h2>
+<p>Choose your diamond package and place your order!</p>
+</section>
+<div class="container">
+<h2>💎 Diamond Packages</h2>
+<div class="packages">
+<div class="card"><h3>100 Diamonds</h3><p>Rs. 150</p><button onclick="choose('100 Diamonds')">Order Now</button></div>
+<div class="card"><h3>310 Diamonds</h3><p>Rs. 400</p><button onclick="choose('310 Diamonds')">Order Now</button></div>
+<div class="card"><h3>520 Diamonds</h3><p>Rs. 650</p><button onclick="choose('520 Diamonds')">Order Now</button></div>
+<div class="card"><h3>1060 Diamonds</h3><p>Rs. 1300</p><button onclick="choose('1060 Diamonds')">Order Now</button></div>
+</div>
+<form id="order">
+<h2>Place Your Order</h2>
+<input id="package" placeholder="Selected package" required>
+<input id="uid" placeholder="Free Fire Player UID" required>
+<input id="name" placeholder="Your Name" required>
+<input id="phone" placeholder="WhatsApp Number" required>
+<button type="submit">Submit Order on WhatsApp</button>
+</form>
+</div>
+<script>
+function choose(p){document.getElementById('package').value=p;document.getElementById('order').scrollIntoView({behavior:'smooth'})}
+document.getElementById('order').onsubmit=function(e){
+e.preventDefault();
+const message="New Diamond Order%0APackage: "+encodeURIComponent(document.getElementById('package').value)+"%0AUID: "+encodeURIComponent(document.getElementById('uid').value)+"%0AName: "+encodeURIComponent(document.getElementById('name').value)+"%0APhone: "+encodeURIComponent(document.getElementById('phone').value);
+window.open("https://wa.me/?text="+message,"_blank");
+}
+</script>
+</body>
+</html>
